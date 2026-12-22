@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b70">
+<title>مدرسة الأبطال</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f1f5fb;color:#172b4d}
+header{background:linear-gradient(135deg,#123b70,#1674bd);color:white;text-align:center;padding:28px 15px;border-radius:0 0 25px 25px}
+header h1{margin:8px;font-size:29px}
+header p{margin:5px}
+.container{padding:16px;max-width:700px;margin:auto}
+.welcome{background:white;border-radius:16px;padding:18px;margin-top:18px;box-shadow:0 3px 12px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.card{background:white;border:0;border-radius:15px;padding:20px 8px;text-align:center;font-size:16px;font-weight:bold;color:#123b70;box-shadow:0 3px 12px #0001;cursor:pointer}
+.card span{display:block;font-size:30px;margin-bottom:10px}
+.section{background:white;padding:18px;border-radius:15px;margin-top:18px;display:none}
+.section h2{color:#1260a0}
+button{cursor:pointer}
+.action{background:#1768ad;color:white;border:0;padding:12px 18px;border-radius:9px;margin:5px;font-size:15px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:16px}
+.question{background:#f1f5fb;padding:14px;border-radius:10px;margin:12px 0}
+footer{text-align:center;padding:25px;color:#65758b}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:45px">🏫</div>
+<h1>مدرسة الأبطال</h1>
+<p>رحلتك نحو التفوق والنجاح</p>
+<p>العام الدراسي 2026 / 2027</p>
+</header>
+
+<div class="container">
+<div class="welcome">
+<h2>أهلاً بك يا بطل! 🌟</h2>
+<p>منصة تعليمية لمساعدة طلاب مصر على التعلم والتفوق.</p>
+<p>اختر القسم الذي تريد الدخول إليه.</p>
+</div>
+
+<div class="grid">
+<button class="card" onclick="show('subjects')"><span>📚</span>المواد الدراسية</button>
+<button class="card" onclick="show('exams')"><span>📝</span>الامتحانات</button>
+<button class="card" onclick="show('results')"><span>🏆</span>النتائج</button>
+<button class="card" onclick="show('schedule')"><span>📅</span>الجدول الدراسي</button>
+<button class="card" onclick="show('library')"><span>📖</span>المكتبة</button>
+<button class="card" onclick="show('about')"><span>⭐</span>عن المدرسة</button>
+</div>
+
+<div id="subjects" class="section">
+<h2>📚 المواد الدراسية</h2>
+<p>اختر المادة التي تريد مذاكرتها:</p>
+<select id="subject">
+<option>اللغة العربية</option>
+<option>اللغة الإنجليزية</option>
+<option>الرياضيات</option>
+<option>العلوم</option>
+<option>الدراسات الاجتماعية</option>
+<option>تكنولوجيا المعلومات</option>
+</select>
+<p>سيتم إضافة الدروس والمناهج الرسمية حسب الصف الدراسي.</p>
+</div>
+
+<div id="exams" class="section">
+<h2>📝 اختبار تجريبي</h2>
+<p>ما ناتج 5 × 6 ؟</p>
+<div class="question">
+<button class="action" onclick="answer(false)">25</button>
+<button class="action" onclick="answer(true)">30</button>
+<button class="action" onclick="answer(false)">35</button>
+</div>
+<p id="feedback"></p>
+</div>
+
+<div id="results" class="section">
+<h2>🏆 النتائج</h2>
+<p>نتيجتك في الاختبار التجريبي:</p>
+<h3 id="score">لم تؤد الاختبار بعد</h3>
+</div>
+
+<div id="schedule" class="section">
+<h2>📅 الجدول الدراسي</h2>
+<p>يمكن إضافة جدول الحصص الخاص بصفك هنا.</p>
+</div>
+
+<div id="library" class="section">
+<h2>📖 المكتبة التعليمية</h2>
+<p>سيتم إضافة الكتب والملخصات والمراجعات التعليمية.</p>
+</div>
+
+<div id="about" class="section">
+<h2>⭐ عن مدرسة الأبطال</h2>
+<p>تطبيق تعليمي لخدمة طلاب مصر، العام الدراسي 2026 / 2027.</p>
+<p>التطبيق مجاني مع إمكانية إضافة اشتراكات اختيارية مستقبلًا.</p>
+</div>
+</div>
+
+<footer>مدرسة الأبطال © 2026 - 2027</footer>
+
+<script>
+let points=0;
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function answer(correct){
+if(correct){
+points=10;
+document.getElementById('feedback').innerText='أحسنت! إجابة صحيحة 🎉';
+}else{
+points=0;
+document.getElementById('feedback').innerText='حاول مرة أخرى يا بطل 💪';
+}
+document.getElementById('score').innerText=points+' من 10';
+}
+</script>
+</body>
+</html>
